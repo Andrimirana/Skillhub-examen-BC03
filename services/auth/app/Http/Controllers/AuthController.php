@@ -124,7 +124,7 @@ class AuthController extends Controller
         $utilisateur->password = $this->chiffrerAesGcm($donneesValidees['nouveau_mot_de_passe']);
         $utilisateur->save();
 
-        return response()->json(['message' => 'Mot de passe modifié avec succès.']);
+        return response()->json(['message' => 'Mot de passe modifié avec succès']);
     }
 
     public function validateToken(Request $requete): JsonResponse
@@ -132,11 +132,11 @@ class AuthController extends Controller
         $jeton = $requete->bearerToken();
 
         if (! $jeton) {
-            return response()->json(['valid' => false, 'message' => 'Jeton manquant.'], 401);
+            return response()->json(['valid' => false, 'message' => 'Jeton manquant'], 401);
         }
 
         if (Cache::has($this->cleBlacklist($jeton))) {
-            return response()->json(['valid' => false, 'message' => 'Jeton blacklisté.'], 401);
+            return response()->json(['valid' => false, 'message' => 'Jeton blacklisté'], 401);
         }
 
         try {
@@ -180,8 +180,8 @@ class AuthController extends Controller
     }
 
     /**
-     * Chiffre un texte en AES-256-GCM et retourne iv:ciphertext:tag en base64.
-     * Ce format permet de stocker les trois paramètres nécessaires au déchiffrement.
+     * Chiffre un texte en AES-256-GCM et retourne iv:cipherext:tag en base64.
+     * Ce format permet de stocker les trois paramètres nécessaires au déchiffrement
      */
     private function chiffrerAesGcm(string $motDePasseClair): string
     {
@@ -195,7 +195,7 @@ class AuthController extends Controller
     }
 
     /**
-     * Déchiffre une chaîne AES-256-GCM au format iv:ciphertext:tag.
+     * Déchiffre une chaîne AES-256-GCM au frmat iv:ciphertext:tag.
      * Retourne null si le format est invalide ou si le déchiffrement échoue.
      */
     private function dechiffrerAesGcm(mixed $motDePasseChiffre): ?string

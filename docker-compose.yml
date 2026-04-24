@@ -6,6 +6,11 @@ services:
     build:
       context: ./frontend
       dockerfile: Dockerfile
+      args:
+        VITE_AUTH_URL: http://127.0.0.1:8001/api
+        VITE_CATALOG_URL: http://127.0.0.1:8002/api
+        VITE_INSCRIPTION_URL: http://127.0.0.1:8003/api
+        VITE_APP_MASTER_KEY: UneCleSuperSecreteDe32Caracteres!
     container_name: skillhub_frontend
     ports:
       - "5173:80"
@@ -38,7 +43,7 @@ services:
       - ./services/auth:/var/www
     ports:
       - "8001:8000"
-    command: php artisan serve --host=0.0.0.0 --port=8000
+    command: php artisan serve --host=0.0.0.0 --port=8000 --no-reload
     environment:
       APP_ENV: ${APP_ENV:-local}
       APP_DEBUG: ${APP_DEBUG:-false}
@@ -79,7 +84,7 @@ services:
       - ./services/catalog:/var/www
     ports:
       - "8002:8000"
-    command: php artisan serve --host=0.0.0.0 --port=8000
+    command: php artisan serve --host=0.0.0.0 --port=8000 --no-reload
     environment:
       APP_ENV: ${APP_ENV:-local}
       APP_DEBUG: ${APP_DEBUG:-false}
@@ -121,7 +126,7 @@ services:
       - ./services/inscription:/var/www
     ports:
       - "8003:8000"
-    command: php artisan serve --host=0.0.0.0 --port=8000
+    command: php artisan serve --host=0.0.0.0 --port=8000 --no-reload
     environment:
       APP_ENV: ${APP_ENV:-local}
       APP_DEBUG: ${APP_DEBUG:-false}
